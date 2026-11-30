@@ -729,23 +729,8 @@ export function MovieModal({
     return results[country] || results['FR'] || results['US'] || results['CA'] || results['GB'] || Object.values(results)[0] || null;
   };
 
-  let iframeSrc = '';
-  if (selectedServer === 'vidsrc_me') {
-    iframeSrc = isTV ? `https://vidsrc.me/embed/tv?tmdb=${movie.id}&season=${selectedSeason}&episode=${selectedEpisode}` : `https://vidsrc.me/embed/movie?tmdb=${movie.id}`;
-  } else if (selectedServer === 'superembed') {
-    iframeSrc = isTV ? `https://multiembed.mov/?video_id=${movie.id}&tmdb=1&s=${selectedSeason}&e=${selectedEpisode}` : `https://multiembed.mov/?video_id=${movie.id}&tmdb=1`;
-  } else if (selectedServer === 'vidlink') {
-    iframeSrc = isTV ? `https://vidlink.pro/tv/${movie.id}/${selectedSeason}/${selectedEpisode}` : `https://vidlink.pro/movie/${movie.id}`;
-  } else if (selectedServer === 'vidsrc_to') {
-    iframeSrc = isTV ? `https://vidsrc.to/embed/tv/${movie.id}/${selectedSeason}/${selectedEpisode}` : `https://vidsrc.to/embed/movie/${movie.id}`;
-  } else if (selectedServer === 'twoembed') {
-    iframeSrc = isTV ? `https://2embed.cc/embedtv/${movie.id}&s=${selectedSeason}&e=${selectedEpisode}` : `https://2embed.cc/embed/${movie.id}`;
-  } else if (selectedServer === 'archive') {
-    const title = movie.title || movie.name;
-    const suffix = lang === 'fr-FR' ? ' film complet' : ' full movie';
-    const q = encodeURIComponent(title + suffix);
-    iframeSrc = `https://www.youtube.com/embed?listType=search&list=${q}&autoplay=1`;
-  }
+  // Films are not played here (portfolio demo): no streaming source at all.
+  const iframeSrc = '';
 
   const getOfficialChannelUrl = (providerName: string, titleStr: string) => {
     const isFr = lang === 'fr' || lang === 'fr-FR' || lang?.startsWith('fr');
