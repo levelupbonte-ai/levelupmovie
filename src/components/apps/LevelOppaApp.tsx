@@ -18,7 +18,8 @@ interface LevelOppaAppProps {
   user?: any;
 }
 
-const TMDB_KEY = '027cc951d888c64e5f15dcb853c7347a';
+// Through our server, which holds the catalogue key.
+const TMDB_KEY = '';
 
 export const LevelOppaApp: React.FC<LevelOppaAppProps> = ({ onClose, lang = 'fr', user }) => {
   const isFr = lang === 'fr';
@@ -98,10 +99,10 @@ export const LevelOppaApp: React.FC<LevelOppaAppProps> = ({ onClose, lang = 'fr'
     setLoadingFeed(true);
     try {
       const [trendRes, popRes, yearRes, upcomingRes] = await Promise.all([
-        fetch(`https://api.themoviedb.org/3/trending/movie/week?api_key=${TMDB_KEY}&language=fr-FR`),
-        fetch(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&language=fr-FR&sort_by=popularity.desc`),
-        fetch(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&language=fr-FR&primary_release_year=2025&sort_by=vote_average.desc&vote_count.gte=200`),
-        fetch(`https://api.themoviedb.org/3/movie/upcoming?api_key=${TMDB_KEY}&language=fr-FR&page=1`)
+        fetch(`/api/tmdb/trending/movie/week?api_key=${TMDB_KEY}&language=fr-FR`),
+        fetch(`/api/tmdb/discover/movie?api_key=${TMDB_KEY}&language=fr-FR&sort_by=popularity.desc`),
+        fetch(`/api/tmdb/discover/movie?api_key=${TMDB_KEY}&language=fr-FR&primary_release_year=2025&sort_by=vote_average.desc&vote_count.gte=200`),
+        fetch(`/api/tmdb/movie/upcoming?api_key=${TMDB_KEY}&language=fr-FR&page=1`)
       ]);
 
       const [trendData, popData, yearData, upcomingData] = await Promise.all([
@@ -248,7 +249,7 @@ export const LevelOppaApp: React.FC<LevelOppaAppProps> = ({ onClose, lang = 'fr'
 
   const handleFetchTrailer = async (movieId: number) => {
     try {
-      const res = await fetch(`https://api.themoviedb.org/3/movie/${movieId}/videos?api_key=${TMDB_KEY}&language=fr-FR`);
+      const res = await fetch(`/api/tmdb/movie/${movieId}/videos?api_key=${TMDB_KEY}&language=fr-FR`);
       const d = await res.json();
       let video = d.results?.find((v: any) => v.site === 'YouTube' && v.type === 'Trailer') || d.results?.[0];
       if (video?.key) {

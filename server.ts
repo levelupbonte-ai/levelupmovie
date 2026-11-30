@@ -12,7 +12,8 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = 3000;
-const TMDB_API_KEY = '027cc951d888c64e5f15dcb853c7347a';
+// Private key: set TMDB_API_KEY on the server (never in the code or the browser).
+const TMDB_API_KEY = process.env.TMDB_API_KEY || '';
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 
 app.use(express.json({ limit: '10mb' }));
@@ -232,6 +233,23 @@ async function getTrendingSpotlight(lang = 'fr-FR'): Promise<any[]> {
 // =========================================================================
 
 // Health & Status Check
+// The browser asks the catalogue through here: the key stays on the server.
+const TMDB_PATHS = /^\/(movie|tv|search|trending|discover|genre|person|collection|configuration)(\/|$)/;
+app.get('/api/tmdb/*', async (req, res) => {
+  const path = '/' + (req.params as Record<string, string>)[0];
+  if (!TMDB_API_KEY) return res.status(503).json({ error: 'catalogue_unavailable' });
+  if (!TMDB_PATHS.test(path) || path.includes('..')) return res.status(404).json({ error: 'not_found' });
+  const params = new URLSearchParams();
+  for (const [k, v] of Object.entries(req.query)) if (k !== 'api_key' && typeof v === 'string') params.set(k, v.slice(0, 200));
+  params.set('api_key', TMDB_API_KEY);
+  try {
+    const r = await fetch(`${TMDB_BASE_URL}${path}?${params}`);
+    res.status(r.status).set('Cache-Control', 'public, max-age=600').type('application/json').send(await r.text());
+  } catch {
+    res.status(502).json({ error: 'catalogue_unreachable' });
+  }
+});
+
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
