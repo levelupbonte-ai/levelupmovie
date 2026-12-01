@@ -1,5 +1,6 @@
 import React from 'react';
 import { LevelMovieLogo } from '../constants';
+import { LevelUpBuiltBy } from './LevelUpBuiltBy';
 
 interface FooterDisclaimerProps {
   lang: string;
@@ -29,14 +30,7 @@ export const FooterDisclaimer: React.FC<FooterDisclaimerProps> = ({ lang }) => {
 
         {/* Liens Écosystème & Mentions */}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-[11px] text-white/40">
-          <a
-            href="https://levelup-ecosystem.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[#c084fc] transition-colors"
-          >
-            Powered by LevelUp Ecosystem
-          </a>
+          <LevelUpBuiltBy source="levelmovie.levelup-ecosystem.com" />
           <span>•</span>
           <span className="font-mono">
             {isFr ? "Aucun droit réservé" : "No rights reserved"}
