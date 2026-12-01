@@ -30,12 +30,13 @@ export const FooterDisclaimer: React.FC<FooterDisclaimerProps> = ({ lang }) => {
 
         {/* Liens Écosystème & Mentions */}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-[11px] text-white/40">
-          <LevelUpBuiltBy source="levelmovie.levelup-ecosystem.com" />
-          <span>•</span>
           <span className="font-mono">
             {isFr ? "Aucun droit réservé" : "No rights reserved"}
           </span>
         </div>
+      </div>
+      <div className="max-w-6xl mx-auto px-4 pt-6 flex justify-end text-[11px] text-white/40">
+        <LevelUpBuiltBy source="levelmovie.levelup-ecosystem.com" />
       </div>
     </footer>
   );
